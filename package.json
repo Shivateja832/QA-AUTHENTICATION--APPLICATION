@@ -1,0 +1,13 @@
+{
+  "name": "qa-auth-automation",
+  "version": "1.0.0",
+  "description": "Playwright automation tests for QA Auth Assignment",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report ../Evidence/playwright-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0"
+  }
+}

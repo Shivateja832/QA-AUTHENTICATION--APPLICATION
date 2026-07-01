@@ -1,0 +1,11 @@
+id,name,email,password,confirm_password,scenario,expected_status,expected_message
+TD-001,John Doe,john.doe@example.com,Pass1234abcd,Pass1234abcd,Valid user - successful registration,201,User registered successfully
+TD-002,Jane Doe,john.doe@example.com,Pass1234abcd,Pass1234abcd,Duplicate email - same as TD-001,409,An account with this email already exists
+TD-003,Alex,alex@example.com,Pass1234abcd,Pass1234abcd,Name too short (4 chars - below min of 5),400,Name must be between 5 and 24 characters
+TD-004,ValidUser,notanemail,Pass1234abcd,Pass1234abcd,Invalid email format (missing @ and domain),400,Email must be a valid format
+TD-005,ValidUser,weak@example.com,onlyletters,onlyletters,Weak password - letters only no digits (but also < 12 chars),400,Password must be at least 12 characters
+TD-006,ValidUser,mismatch@example.com,Pass1234abcd,DifferentPass9,Password and confirm password do not match,400,Password and Confirm Password do not match
+TD-007,José García,jose@example.com,Pass1234abcd,Pass1234abcd,Valid user with Unicode/accented characters in name,201,User registered successfully
+TD-008,  SpaceUser  ,spaces@example.com,Pass1234abcd,Pass1234abcd,Name with leading and trailing spaces (trimmed to SpaceUser - 9 chars valid),201,User registered successfully
+TD-009,SqlUser,sql@example.com,' OR '1'='1,ValidPass12ab,SQL injection attempt in password field - password won't meet letter+digit rule cleanly,400,Password must contain at least one letter and one number
+TD-010,UPPER USER,UPPER@EXAMPLE.COM,Pass1234abcd,Pass1234abcd,Email in ALL CAPS - should be normalized to uppercase@example.com before storage,201,User registered successfully
